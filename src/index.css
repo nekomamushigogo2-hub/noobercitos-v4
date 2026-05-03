@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sabana Profs design system. All colors HSL. */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Sabana brand */
+    --primary: 218 82% 22%;            /* azul Sabana profundo #0A2A66 */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 217 91% 60%;       /* azul cielo */
+
+    --secondary: 215 100% 97%;
+    --secondary-foreground: 218 82% 22%;
+
+    --muted: 215 25% 96%;
+    --muted-foreground: 215 16% 45%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 25% 90%;
+    --input: 215 25% 90%;
+    --ring: 217 91% 60%;
+
+    --radius: 1rem;
+
+    --gradient-hero: radial-gradient(ellipse at top, hsl(217 91% 60% / 0.18), transparent 60%),
+                     linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(215 100% 98%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(218 82% 22%), hsl(217 91% 50%));
+    --gradient-cta: linear-gradient(135deg, hsl(220 70% 12%) 0%, hsl(218 82% 22%) 60%, hsl(217 91% 38%) 100%);
+    --shadow-elegant: 0 24px 60px -24px hsl(218 82% 22% / 0.25);
+    --shadow-glow: 0 0 80px hsl(217 91% 60% / 0.35);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 217 32% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 222 47% 6%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 32% 17%;
+    --input: 217 32% 17%;
+    --ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+  body { @apply bg-background text-foreground antialiased; }
+}
+
+@layer components {
+  .font-serif-italic { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
+
+  .glass-card {
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.85), hsl(0 0% 100% / 0.6));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(215 25% 92%);
+    box-shadow: 0 1px 0 hsl(0 0% 100%) inset, 0 10px 30px -15px hsl(218 82% 22% / 0.15);
+  }
+  .glass-card-dark {
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.06), hsl(0 0% 100% / 0.02));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid hsl(0 0% 100% / 0.1);
+  }
+}
+
+@layer utilities {
+  .marquee-track {
+    animation: marquee 32s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes blob {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33%      { transform: translate(40px,-30px) scale(1.1); }
+    66%      { transform: translate(-30px,20px) scale(0.95); }
+  }
+  .animate-blob { animation: blob 14s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track, .animate-blob { animation: none !important; }
+  }
+}
